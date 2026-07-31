@@ -23,11 +23,12 @@ export default function Cooking(){
     const [searchIsFocused, setSearchFocused] = useState(false)
 
     const [mainItem, setMainItem] = React.useState(null)
-    // const [recipeTree, setRecipeTree] = React.useState()
     const [selectedItemName, setSelectedItemName] = React.useState(null)
     const [referToRecipes, setReferToRecipes] = React.useState({})
 
-console.log("render", byPreferPurchaseIsChecked)
+    const recipeTree = useMemo(()=> getRecipeTree(mainItem), [mainItem, referToRecipes])
+
+    console.log("render", byPreferPurchaseIsChecked)
     React.useEffect(() => {
         function handleClick(event){
             console.log("listener", byPreferPurchaseIsChecked)
@@ -59,20 +60,6 @@ console.log("render", byPreferPurchaseIsChecked)
             document.removeEventListener('mousedown', handleClick)
         }
     }, [])
-
-    React.useEffect(() => {
-        console.log("referToRecipes changed: ", referToRecipes)
-    }, [referToRecipes])
-
-    // Update Recipe Tree when main item changes or refer to recipes changes
-    // React.useEffect(() => {
-    //     if (!mainItem) return
-
-    //     // Not sure if I want to keep this here, maybe throw it back into handleItemSearchClick
-    //     setRecipeTree(getRecipeTree(mainItem))
-    // },[mainItem, referToRecipes])
-
-    const recipeTree = useMemo(()=> getRecipeTree(mainItem), [mainItem, referToRecipes])
 
     function handleItemSearchClick(itemName){
         const itemObj = getIngredientObjByName(itemName)

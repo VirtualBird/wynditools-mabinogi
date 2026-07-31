@@ -1,5 +1,6 @@
 import {ingredientsData} from '.././cookingdata.js'
 import { getAllUniqueIngredientsFromRecipe } from '.././cookingUtils.js'
+import { memo } from "react"
 
 function divWrapper(jsxElement){
     return (
@@ -9,8 +10,8 @@ function divWrapper(jsxElement){
     )
 }
 
-export default function SearchList({searchInput, isListHidden, byNameIsChecked, byIngredientIsChecked}){
-    
+function SearchList({searchInput, isListHidden, byNameIsChecked, byIngredientIsChecked}){
+    const start = performance.now()
     let contents = null
 
     // If searchInput is not blank
@@ -37,6 +38,9 @@ export default function SearchList({searchInput, isListHidden, byNameIsChecked, 
             return foundByName || foundByIngredient
         })
 
+        const listGenerate = performance.now()
+        console.log(`Execution time for list generate: ${listGenerate - start} milliseconds`)
+
         //  If we found any items
         if (list.length > 0){
             //  Return that list as elements
@@ -62,10 +66,18 @@ export default function SearchList({searchInput, isListHidden, byNameIsChecked, 
         else{
             contents = <p>No results..</p>
         }
+        const listRender = performance.now()
+        console.log(`Execution time for list render: ${listRender - start} milliseconds`)
     }
     else{
         contents = <p>Search Field is empty</p>
     }
+    const end = performance.now()
 
+    console.log(`Execution time: ${end - start} milliseconds`)
+    
+    
     return <div className="cooking-item-search-list">{contents}</div>
 }
+
+export default memo(SearchList)
