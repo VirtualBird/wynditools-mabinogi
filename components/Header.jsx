@@ -14,6 +14,7 @@ export default function Header(){
         
         console.log("mounting click event for menu")
         
+        // If the menu is open, close it if the user clicks anywhere else on the site.
         function handleClick(event){
             if (!menuBtnRef.current?.contains(event.target)){
                 setOpen(false)
@@ -40,7 +41,7 @@ export default function Header(){
             <button className="menu-btn" ref={menuBtnRef} onClick={() => menuBtnToggle()}><img src={menuIcon}/></button>
             <Link to="/" className="header-home"><h1>Wynditools</h1></Link>
             
-            <Navbar isOpen={isOpen} closeNav={() => setOpen(false)}/>
+            <Navbar isOpen={isOpen} />
         </header>
     )
 }

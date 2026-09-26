@@ -1,9 +1,8 @@
 import React from "react"
-import { NavLink, Outlet } from "react-router-dom"
+import { NavLink } from "react-router-dom"
 import "./Navbar.css"
 
-// Uhh maybe I don't need to pass the function prop anymore after changing the button logic in Header.jsx
-export default function Navbar({isOpen, closeNav}){
+export default function Navbar({isOpen}){
 
     const activeStyles = {
         color: "#ff99aa"
@@ -16,7 +15,6 @@ export default function Navbar({isOpen, closeNav}){
                 className={({ isActive }) =>
                     isActive ? "active" : null
                 }    
-                // onClick={closeNav}
             >
                 Wine Making
             </NavLink>
@@ -26,7 +24,6 @@ export default function Navbar({isOpen, closeNav}){
                 className={({ isActive }) =>
                     isActive ? "active" : null
                 }    
-                // onClick={closeNav}
             >
                 Alban Knights Training Stones
             </NavLink>
@@ -36,9 +33,8 @@ export default function Navbar({isOpen, closeNav}){
                 className={({ isActive }) =>
                     isActive ? "active" : null
                 }    
-                // onClick={closeNav}
             >
-                Get Cooked
+                Cooking Helper
             </NavLink>
         </nav>
     )

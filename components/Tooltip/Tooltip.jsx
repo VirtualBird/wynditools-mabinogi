@@ -1,6 +1,8 @@
 import "./Tooltip.css"
 import {useState} from "react"
 
+// Tooltip component could use some polishing.
+
 export default function Tooltip({children, content, maxWidth}){
     const [visible, setVisible] = useState(false)
 

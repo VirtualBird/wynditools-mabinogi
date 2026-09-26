@@ -18,7 +18,7 @@ import { toPercent } from "../../src/utils/utils"
  *  -   thresholds={[25, 50, 75, 100]}
  *      -   Divides each segment progressively up to 100
  * 
- * Use one or the other depending on your needs
+ * Use one or the other blank depending on your needs. Do not use both at the same time.
  * 
  */
 

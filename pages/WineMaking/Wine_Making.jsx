@@ -8,6 +8,8 @@ import MeterThreshold from "../../components/MeterThreshold/MeterThreshold"
 
 export default function Wine_Making(){
 
+    // Load saved winemaking values from localStorage
+    // use fallback default values if there is no saved values or if saved JSON values are corrupt/invalid
     const [wine, setWine] = useState( () => {
         try {
             return (
@@ -30,7 +32,7 @@ export default function Wine_Making(){
     })
 
     useEffect(() => {
-        // Might consider wrapping this in a try/catch too...? Probably not necessary though.
+        // Might consider wrapping this in a try/catch too incase write privileges are blocked by browser...? Probably not necessary though.
         localStorage.setItem("winemakingValues", JSON.stringify(wine))
     }, [wine])
 
@@ -100,7 +102,13 @@ export default function Wine_Making(){
                 
                 <div className="score-details">
                     <p>Wine score requirements</p>
-                    <MeterThreshold mainValue={calculateWineScore()} thresholds={[{value: 60000, label: "60000"},{value: 120000, label: "120000"},{value:160000, label: "160000"}] } maxValue={200000} maxWidth="500px"></MeterThreshold>
+                    <MeterThreshold 
+                        mainValue={calculateWineScore()} 
+                        thresholds={[{value: 60000, label: "60000"}, {value: 120000, label: "120000"}, {value:160000, label: "160000"}] } 
+                        maxValue={200000} 
+                        maxWidth="500px"
+                    >
+                    </MeterThreshold>
 
                     <p>A minimum of 60,000 score is required for Glyph Lore <span>Rank 3</span> and <span>Rank 2</span></p>
                 </div>
