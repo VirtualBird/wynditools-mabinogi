@@ -1805,7 +1805,7 @@ export const ingredientsData =
             "recipe1": [
                 {
                     "name": "Sugar",
-                    "percent": 50
+                    "percent": 56
                 },
                 {
                     "name": "Gelatin",
